@@ -20,7 +20,11 @@ Replaces tmux for AI agent workflows — sidebar shows blocked/working/done stat
 - **Sidebar** shows agent state at a glance; `prefix+b` toggles it
 - **Keybindings** mirror tmux as closely as possible (same `ctrl+b` prefix)
 - **Catppuccin theme** (herdr's built-in dark flavour) to match ghostty's Catppuccin Mocha
-- **Sound + toasts** fire when an agent finishes or needs input
+- **Toasts** fire when an agent finishes or needs input; **sound is off**
+  (`[ui.sound] enabled = false`). `[ui.sound.agents]` only accepts herdr's
+  built-in agent kinds (0.9.5): `vibe = "off"` is rejected as an unknown key,
+  so a global switch is the only way to mute Vibe. Vibe has no sound setting
+  of its own.
 
 ## Moving around
 
