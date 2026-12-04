@@ -12,6 +12,8 @@ Replaces tmux for AI agent workflows — sidebar shows blocked/working/done stat
 ## Dependencies
 - **Herdr**: `brew install herdr`
 - **Claude Code integration**: `herdr integration install claude` (run once after install)
+- **Vibe integration**: Vibe's built-in `herdr` plugin (3.2.1), turned on in
+  `vibe/.vibe/config.toml`, not a herdr integration: see `vibe/CONTEXT.md`
 
 ## Key Features
 - **Workspaces** map 1:1 to tmux sessions (one per project/git repo)

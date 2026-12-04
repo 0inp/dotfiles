@@ -25,3 +25,13 @@ it ignores `.vibe/*` and re-includes `config.toml`, `skills/` and
 
 - Vibe before 3.1.0 replaced a symlinked `config.toml` on write. That never
   bit here, since the link is the whole directory, not the file.
+- **Herdr state comes from Vibe's built-in `herdr` plugin** (3.2.1, off by
+  default), turned on by `enabled_plugins = ["herdr"]`. It reports
+  `working` / `blocked` / `idle` to the pane, registers `vibe --resume <id>`
+  for herdr to restore after a restart, and releases the pane on exit. It
+  needs `python3` on `PATH` and does nothing outside herdr; `HERDR_REPORT=0`
+  silences it for one run (a `vibe -p` launched from another agent's pane).
+  It replaced a hand-written `hooks.toml` + `hooks/herdr.py`: never add user
+  hooks that report to herdr, or two reporters fight over the pane state.
+- Vibe's writer turns an inline array of tables (`connectors = [{...}]`) into
+  `[[connectors]]` blocks. Same data; keep its form to avoid churn.
