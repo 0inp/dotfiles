@@ -34,6 +34,11 @@ it ignores `.vibe/*` and re-includes `config.toml`, `skills/` and
   arrive on their own. "Always allow" writes there too, including
   `vibe-path:exact:<session dir>` entries that only matter for one session:
   drop them before committing.
+- **An entry allows every command that starts with it**, whatever follows:
+  `mise` allowed `mise exec -- rm -rf …`, `awk` allowed `system()`, `git
+  branch` allowed `-D`. List a read-only subcommand (`mise ls`, `git branch
+  --list`), never a bare tool. Only Vibe's own guards survive a match, such
+  as `sed -i` or `sed …w file`, which still ask with `sed` listed.
 - **Herdr state comes from Vibe's built-in `herdr` plugin** (3.2.1, off by
   default), turned on by `enabled_plugins = ["herdr"]`. It reports
   `working` / `blocked` / `idle` to the pane, registers `vibe --resume <id>`

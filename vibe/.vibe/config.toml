@@ -18,7 +18,6 @@ disabled = false
 
 [tools.bash]
 allowlist_extra = [
-    "awk",
     "aws --version",
     "aws cloudtrail lookup-events",
     "aws ec2 describe-instance-attribute",
@@ -35,7 +34,8 @@ allowlist_extra = [
     "gh pr diff",
     "gh pr list",
     "gh pr view",
-    "git branch",
+    "git branch --list",
+    "git branch --show-current",
     "git config --get",
     "git config --get-all",
     "git fetch",
@@ -48,9 +48,10 @@ allowlist_extra = [
     "git rev-parse",
     "git show",
     "git show-branch",
-    "mise",
+    "mise current",
+    "mise ls",
     "npm test",
-    "ruff",
+    "ruff --version",
     "sed",
 ]
 
