@@ -25,6 +25,15 @@ it ignores `.vibe/*` and re-includes `config.toml`, `skills/` and
 
 - Vibe before 3.1.0 replaced a symlinked `config.toml` on write. That never
   bit here, since the link is the whole directory, not the file.
+- **Vibe rewrites `config.toml` on every save**: it sorts lists and drops
+  comments, so explanations belong here, not in the file. `vim_keybindings`
+  (3.1.1) gives Vim Normal/Insert modes in the prompt, like zsh-vi-mode.
+- **Bash permissions go in `allowlist_extra`, never `allowlist`** (3.2.0). A
+  configured `allowlist` *replaces* the default read-only list and freezes it;
+  `allowlist_extra` adds to it, so new defaults (`tree`, `whoami` in 3.2.0)
+  arrive on their own. "Always allow" writes there too, including
+  `vibe-path:exact:<session dir>` entries that only matter for one session:
+  drop them before committing.
 - **Herdr state comes from Vibe's built-in `herdr` plugin** (3.2.1, off by
   default), turned on by `enabled_plugins = ["herdr"]`. It reports
   `working` / `blocked` / `idle` to the pane, registers `vibe --resume <id>`

@@ -1,6 +1,5 @@
 theme = "catppuccin-mocha"
 default_agent = "ask"
-# Vim Normal/Insert modes in the prompt, like zsh-vi-mode in the shell (3.1.1).
 vim_keybindings = true
 skill_paths = [
     "/Users/oinp/.claude/skills",
@@ -18,72 +17,8 @@ name = "github_app"
 disabled = false
 
 [tools.bash]
-allowlist = [
+allowlist_extra = [
     "awk",
-    "base64",
-    "basename",
-    "cat",
-    "cd",
-    "comm",
-    "cut",
-    "date",
-    "df",
-    "diff",
-    "dirname",
-    "du",
-    "echo",
-    "file",
-    "find",
-    "fmt",
-    "fold",
-    "grep",
-    "head",
-    "join",
-    "jq",
-    "less",
-    "ls",
-    "md5sum",
-    "more",
-    "nl",
-    "od",
-    "paste",
-    "pwd",
-    "readlink",
-    "sed",
-    "sha1sum",
-    "sha256sum",
-    "shasum",
-    "sort",
-    "stat",
-    "sum",
-    "tac",
-    "tail",
-    "tr",
-    "uname",
-    "uniq",
-    "wc",
-    "which",
-    "git branch",
-    "git config --get",
-    "git config --get-all",
-    "git diff",
-    "git fetch",
-    "git grep",
-    "git log",
-    "git ls-files",
-    "git ls-remote",
-    "git ls-tree",
-    "git merge-base",
-    "git remote -v",
-    "git rev-parse",
-    "git show",
-    "git show-branch",
-    "git status",
-    "gh --version",
-    "gh auth status",
-    "gh pr diff",
-    "gh pr list",
-    "gh pr view",
     "aws --version",
     "aws cloudtrail lookup-events",
     "aws ec2 describe-instance-attribute",
@@ -93,9 +28,30 @@ allowlist = [
     "aws logs describe-log-groups",
     "aws logs describe-log-streams",
     "aws ssm describe-instance-information",
+    "base64",
+    "df",
+    "gh --version",
+    "gh auth status",
+    "gh pr diff",
+    "gh pr list",
+    "gh pr view",
+    "git branch",
+    "git config --get",
+    "git config --get-all",
+    "git fetch",
+    "git grep",
+    "git ls-files",
+    "git ls-remote",
+    "git ls-tree",
+    "git merge-base",
+    "git remote -v",
+    "git rev-parse",
+    "git show",
+    "git show-branch",
     "mise",
     "npm test",
     "ruff",
+    "sed",
 ]
 
 [tools.read_file]
@@ -111,7 +67,6 @@ allowlist = [
     "github.com",
     "linear.app",
 ]
-
 
 [tools.web_search]
 permission = "always"
@@ -143,6 +98,9 @@ permission = "always"
 permission = "always"
 
 [tools.connector_github_app_search_repositories]
+permission = "always"
+
+[tools.connector_web_search_web_search]
 permission = "always"
 
 [[models]]
