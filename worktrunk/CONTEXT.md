@@ -32,3 +32,8 @@ stow -t ~ worktrunk
 ## AI Notes
 - Edit `config.toml` to configure AI models and workspace behavior
 - Workspace hooks allow customization of startup behavior
+
+## Editor schema
+`config.toml` starts with `#:schema https://worktrunk.dev/schema/user-config.json`
+(worktrunk 0.83), so Taplo and Tombi complete keys and flag misspelt ones. A
+project config (`.config/wt.toml`) takes `.../schema/project-config.json`.

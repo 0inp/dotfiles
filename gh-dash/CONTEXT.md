@@ -32,7 +32,7 @@ the common case. Read the query box at the top before trusting a count.
 before its own, and `?` lists both, so a taken letter looks like two actions on
 one key. `C` hid checkout (`Space` still worked), `R` hid refresh all and the
 universal `g` hid first item. Pick from the letters no built-in uses: `F`, `I`
-and `E` are free in 4.26.2 (`internal/tui/keys/prKeys.go` and `keys.go`).
+and `E` are free in 4.27.0 (`internal/tui/keys/prKeys.go` and `keys.go`).
 
 **`wt switch -x` takes a program, not a shell string** (worktrunk >= 0.76). The
 `F` (fix comments) and `I` (review) keybindings launch Claude in a PR worktree; the prompt must be a
@@ -61,6 +61,12 @@ staged, modified, and untracked files", silently. Without `--force`, wt refuses
 (exit 1, message on **stderr**) and the work survives, so the cleanup is a plain
 `if`; the old form also piped stderr to `/dev/null` and then printed its success
 line unconditionally, which reported a removal that never happened.
+
+Since worktrunk 0.82, `--force` first snapshots the worktree to
+`refs/wt-backup/<branch>` and prints a recovery command, so a forced removal is
+recoverable. The rule above still holds: the backup leaves out ignored files and
+changes inside submodules (`wt remove --help`, 0.84), and a refused removal costs
+nothing.
 
 `wt switch pr:N` **reuses** an existing worktree for that branch rather than
 creating one, so on your own PR the cleanup would remove the worktree you were

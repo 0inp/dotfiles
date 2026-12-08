@@ -1,3 +1,4 @@
+#:schema https://worktrunk.dev/schema/user-config.json
 # No [list] summary: it needs [commit.generation], unset here, so it did nothing.
 # json-schema = 2 was already the default.
 

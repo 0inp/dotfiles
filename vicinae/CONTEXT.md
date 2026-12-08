@@ -63,8 +63,9 @@ Launch Vicinae once first: it creates `settings.json`.
   did nothing from a cold start.
 
 ## Script commands
-Vicinae loads script commands from `~/.local/share/vicinae/scripts/`. This was
-found by probing: the docs page for it returns a 404. The format is Raycast's,
+Vicinae loads script commands from `~/.local/share/vicinae/scripts/`. Docs:
+https://docs.vicinae.com/scripts/getting-started (only the `/scripts` index
+is a 404). The format is Raycast's,
 with the `@vicinae.` prefix (`vicinae script template --title X`). After adding
 a file, run `vicinae cmd launch core:reload-scripts`.
 

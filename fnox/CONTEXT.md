@@ -106,12 +106,18 @@ var, put the value in its password field, add the pair to the `SECRETS` array in
   Inspect with `security dump-keychain -a`, never with
   `find-generic-password` alone: the latter prints the attributes and no ACL at
   all, so a broken item looks perfectly healthy.
+
+  Upstream documents this since 1.52.0 (#1285, `docs/providers/keychain.md`)
+  and recommends mise or the release binary, signed with a stable Developer
+  ID, over an open ACL, which it declined to offer. This repo still installs
+  fnox with brew, so the open ACL stays.
 - **`fnox sync` cannot do this.** It only accepts *encryption* providers (age,
   KMS) as targets and rejects the keychain: *"Provider 'keychain' cannot be used
   as a sync target."* Hence `secrets-pull` rather than a built-in.
-- **`value` is the provider-side key name, and it is required.** Omit it and
-  lookups fail *silently* — `fnox list` and `fnox doctor` still look healthy,
-  but `get`/`export` return "not found" without ever querying the keychain.
+- **`value` is the provider-side key name, and it is required.** Without it fnox
+  never queries the provider. Since 1.52.0 (#1283, fixing #1279) `fnox list`
+  shows `(missing value)`, `doctor` and `check` warn, and `get` says why — but
+  `get` still exits 0 under the default `if_missing = "warn"`.
   Always use `fnox set` rather than hand-editing this file.
 - **`activate` is lazy.** It registers a `precmd`/`chpwd` hook instead of
   exporting at source time, so `zsh -i -c '...'` never sees the secrets (no
@@ -158,6 +164,6 @@ an open ACL once, per the first gotcha above, and it never comes back.
 The EU server setting matters: `bw` defaults to the US server and otherwise
 fails with a misleading *"Invalid master password"*.
 
-Note that `fnox check` reports "healthy" even when values are missing — it
-validates config structure, not resolution. Use `fnox get <KEY>` to prove a
-secret actually resolves.
+`fnox check` alone resolves only *required* secrets, so a missing keychain item
+still passes. `fnox check --all --strict` resolves every secret and exits 1 on
+one that fails (verified on 1.52.0). `fnox get <KEY>` stays the direct proof.
